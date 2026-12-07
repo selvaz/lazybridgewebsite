@@ -1,19 +1,18 @@
-name: Deploy landing site
+name: Deploy placeholder site
+
+# The documentation site is closed. Only the static page in placeholder/
+# is published to gh-pages; docs/ stays in the repository but is not built.
 
 on:
   push:
     branches: [main]
     paths:
-      - "docs/**"
-      - "mkdocs.yml"
-      - "requirements.txt"
+      - "placeholder/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   deploy:
@@ -25,8 +24,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Build and deploy
-        run: mkdocs gh-deploy --force
+      - name: Publish placeholder/ to gh-pages
+        run: |
+          pip install ghp-import==2.1.0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          ghp-import --no-jekyll --push --force --no-history --message "Publish placeholder site" placeholder
